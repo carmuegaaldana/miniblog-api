@@ -1,10 +1,15 @@
 # MiniBlog API
 
-## Descripción del proyecto
+API REST para gestionar autores y publicaciones con **Node.js, Express y PostgreSQL**.
 
-MiniBlog es una API REST desarrollada con Node.js, Express y PostgreSQL para gestionar autores y publicaciones. Permite crear, consultar, actualizar y eliminar ambos recursos, además de listar las publicaciones asociadas a un autor.
+[Consultar el contrato OpenAPI](docs/openapi.yaml) · [Ejecutar las pruebas](#ejecución-de-tests)
 
-El proyecto fue realizado como trabajo integrador del Módulo 2 para aplicar conexión entre Express y PostgreSQL, consultas SQL parametrizadas, operaciones CRUD, validación de datos, manejo de errores, testing y documentación OpenAPI.
+## Cómo se organiza una consulta
+
+Al pedir las publicaciones de un autor, la API valida el identificador antes de consultar PostgreSQL. Las rutas gestionan la petición HTTP y los servicios ejecutan consultas SQL parametrizadas. Esta separación permite probar ambos niveles de forma independiente.
+
+- **Rutas** · Supertest comprueba respuestas HTTP y errores con servicios simulados.
+- **Servicios** · Jest permite verificar las consultas y sus parámetros sin modificar la base local.
 
 ## Requisitos y ejecución local
 
@@ -20,8 +25,8 @@ El proyecto fue realizado como trabajo integrador del Módulo 2 para aplicar con
 1. Clonar el repositorio y entrar en la carpeta:
 
 ```bash
-git clone https://github.com/carmuegaaldana/ProyectoM2-CarmuegaAldana.git
-cd ProyectoM2-CarmuegaAldana
+git clone https://github.com/carmuegaaldana/miniblog-api.git
+cd miniblog-api
 ```
 
 2. Instalar las dependencias:
@@ -119,18 +124,6 @@ La documentación incluye los esquemas, parámetros, cuerpos y respuestas HTTP d
 6. Utilizar `npm start` como comando de inicio.
 7. Generar un dominio público y comprobar los endpoints.
 
-Datos del despliegue:
-
-```text
-Internal database host: postgres.railway.internal
-Internal database URL: ${{Postgres.DATABASE_URL}} (referencia privada de Railway)
-Public API URL: https://proyectom2-carmuegaaldana-production.up.railway.app
-```
-
-Evidencia del despliegue exitoso:
-
-![Deployment exitoso en Railway](docs/images/railway-deployment-success.png)
-
 Las credenciales de Railway no deben incluirse en el repositorio.
 
 ## Limitaciones y mejoras futuras
@@ -189,3 +182,7 @@ La IA ayudó a incorporar validaciones, middleware de errores y pruebas con serv
 ![Pregunta del prompt 4](docs/images/ai-prompt-04-pregunta.png)
 
 ![Respuesta de la IA al prompt 4](docs/images/ai-prompt-04-respuesta.png)
+
+---
+
+Proyecto integrador del módulo 2 · [Aldana Carmuega](https://github.com/carmuegaaldana)
